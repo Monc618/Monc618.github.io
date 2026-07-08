@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monc618 | 个人主页</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="nav-logo">Monc618</a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">首页</a></li>
+                <li><a href="#about" class="nav-link">关于</a></li>
+                <li><a href="#app" class="nav-link">芙芙考研速刷</a></li>
+                <li><a href="#features" class="nav-link">功能</a></li>
+                <li><a href="#contact" class="nav-link">联系</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <p class="hero-subtitle">嗨，欢迎来到我的小站</p>
+                <h1 class="hero-title">
+                    <span class="gradient-text">Monc618</span>
+                </h1>
+                <p class="hero-desc">一个热爱开发的学习者 · 独立开发者 · 考研路上的小伙伴</p>
+                <div class="hero-actions">
+                    <a href="#app" class="btn btn-primary">
+                        <i class="fas fa-download"></i> 下载芙芙考研速刷
+                    </a>
+                    <a href="#about" class="btn btn-outline">
+                        <i class="fas fa-user"></i> 了解更多
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div class="floating-card card-2">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="floating-card card-3">
+                    <i class="fas fa-rocket"></i>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>向下滚动</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">About</span>
+                <h2 class="section-title">关于我</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="about-content">
+                <div class="about-avatar">
+                    <div class="avatar-placeholder">
+                        <i class="fas fa-code"></i>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3>一名热爱折腾的开发者</h3>
+                    <p>
+                        你好！我是 <strong>Monc618</strong>，一名独立开发者，热衷于用代码解决实际问题。
+                        从 Android 应用到 Web 开发，我喜欢把想法变成可用的产品。
+                    </p>
+                    <p>
+                        <strong>芙芙考研速刷</strong> 是我独立开发的一款考研背单词 App，
+                        希望能帮助每一位考研学子高效备考，一战成硕！
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-num">1</span>
+                            <span class="stat-label">独立作品</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-num">∞</span>
+                            <span class="stat-label">热爱</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="app-showcase" id="app">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">App</span>
+                <h2 class="section-title">芙芙考研速刷</h2>
+                <div class="section-divider"></div>
+                <p class="section-desc">高效背单词 · 一战成硕</p>
+            </div>
+
+            <div class="app-card">
+                <div class="app-card-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="app-card-info">
+                    <h3>芙芙考研速刷 v2.0.1</h3>
+                    <div class="app-tags">
+                        <span class="tag"><i class="fas fa-android"></i> Android</span>
+                        <span class="tag"><i class="fas fa-file"></i> APK</span>
+                        <span class="tag"><i class="fas fa-weight"></i> 85 MB</span>
+                        <span class="tag"><i class="fas fa-calendar"></i> 2026-07-08</span>
+                    </div>
+                    <p class="app-desc">
+                        专为考研英语打造的单词速刷工具。支持艾宾浩斯记忆曲线、
+                        智能复习提醒、真题高频词库，助你轻松攻克考研词汇关！
+                    </p>
+                    <div class="app-actions">
+                        <a href="downloads/芙芙考研速刷-v2.0.1.apk" class="btn btn-primary btn-download" download>
+                            <i class="fas fa-download"></i> 下载 APK (85 MB)
+                        </a>
+                        <button class="btn btn-outline btn-qr" onclick="toggleQR()">
+                            <i class="fas fa-qrcode"></i> 扫码下载
+                        </button>
+                    </div>
+                    <div class="qr-code" id="qrCode" style="display:none;">
+                        <div id="qrContainer"></div>
+                        <p>扫码在手机上直接下载</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Features</span>
+                <h2 class="section-title">核心功能</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                    <h3>艾宾浩斯记忆</h3>
+                    <p>基于遗忘曲线的智能复习算法，让你记得更牢</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-database"></i></div>
+                    <h3>真题高频词库</h3>
+                    <p>收录近十年考研英语真题高频词汇，精准高效</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>极速刷词模式</h3>
+                    <p>支持快速浏览模式，利用碎片时间高效刷词</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bell"></i></div>
+                    <h3>智能提醒</h3>
+                    <p>每天定时提醒复习，养成持续学习的好习惯</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>学习统计</h3>
+                    <p>清晰的学习进度可视化，成就感满满</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>离线使用</h3>
+                    <p>无需联网，随时随地想刷就刷</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Contact</span>
+                <h2 class="section-title">联系我</h2>
+                <div class="section-divider"></div>
+                <p class="section-desc">有任何问题或建议，欢迎联系</p>
+            </div>
+            <div class="contact-links">
+                <a href="https://github.com/Monc618" target="_blank" class="contact-item">
+                    <i class="fab fa-github"></i> <span>GitHub</span>
+                </a>
+                <a href="mailto:2055967401@qq.com" class="contact-item">
+                    <i class="fas fa-envelope"></i> <span>Email</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Monc618. Made with <i class="fas fa-heart" style="color:#ff4757;"></i></p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
