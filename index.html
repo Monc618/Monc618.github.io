@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Monc618 的个人主页 — 独立开发者，热爱编程与创作" />
+  <title>Monc618 | 个人主页</title>
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green: #00C853;
+      --green-dark: #009624;
+      --pink: #FF6B9D;
+      --pink-dark: #E84393;
+      --bg: #0f0f1a;
+      --bg-card: rgba(255,255,255,0.06);
+      --bg-card-hover: rgba(255,255,255,0.10);
+      --text: #e8e8f0;
+      --text-secondary: #a0a0b8;
+      --border: rgba(255,255,255,0.08);
+      --radius: 16px;
+      --max-w: 1000px;
+      font-size: 16px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    a { color: var(--green); text-decoration: none; transition: color .25s; }
+    a:hover { color: var(--pink); }
+
+    /* ===== Glass Nav ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0 24px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(15,15,26,0.72);
+      backdrop-filter: blur(16px) saturate(1.6);
+      -webkit-backdrop-filter: blur(16px) saturate(1.6);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .logo { font-weight: 800; font-size: 1.2rem; background: linear-gradient(135deg, var(--green), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    nav .links { display: flex; gap: 24px; }
+    nav .links a { color: var(--text-secondary); font-size: .9rem; transition: color .25s; }
+    nav .links a:hover { color: var(--text); }
+
+    /* ===== Hero ===== */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 100px 24px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 40%, rgba(0,200,83,0.12) 0%, transparent 50%),
+                  radial-gradient(ellipse at 70% 60%, rgba(255,107,157,0.10) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .hero-bg-anim {
+      position: absolute; inset: -60%;
+      background: conic-gradient(from 0deg at 50% 50%, rgba(0,200,83,0.04), rgba(255,107,157,0.04), rgba(0,200,83,0.04));
+      animation: bgSpin 30s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes bgSpin { to { transform: rotate(360deg); } }
+
+    .hero .avatar {
+      width: 100px; height: 100px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--pink));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.6rem; font-weight: 800; color: #fff;
+      margin-bottom: 24px; position: relative;
+      box-shadow: 0 0 40px rgba(0,200,83,0.2);
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 800;
+      background: linear-gradient(135deg, var(--green), var(--pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 1.1rem; color: var(--text-secondary); max-width: 540px;
+      margin-bottom: 32px;
+    }
+    .hero .cta-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .hero .cta-btns a {
+      padding: 12px 28px; border-radius: 40px; font-weight: 600; font-size: .95rem;
+      transition: all .3s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green), var(--pink));
+      color: #fff !important; box-shadow: 0 4px 20px rgba(0,200,83,0.25);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(0,200,83,0.35); }
+    .btn-outline {
+      border: 1.5px solid var(--border); color: var(--text) !important;
+      background: var(--bg-card);
+    }
+    .btn-outline:hover { border-color: var(--green); background: var(--bg-card-hover); transform: translateY(-2px); }
+
+    .scroll-hint {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      color: var(--text-secondary); font-size: .8rem; opacity: .5;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+    /* ===== Section ===== */
+    section { padding: 80px 24px; }
+    .section-inner { max-width: var(--max-w); margin: 0 auto; }
+    .section-title {
+      font-size: 1.8rem; font-weight: 700; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-title .icon { font-size: 1.4rem; }
+    .section-subtitle { color: var(--text-secondary); margin-bottom: 48px; font-size: .95rem; }
+
+    /* ===== About ===== */
+    #about .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+    }
+    #about .about-card {
+      background: var(--bg-card); border-radius: var(--radius); padding: 32px;
+      border: 1px solid var(--border); backdrop-filter: blur(4px);
+    }
+    #about .about-card h3 { font-size: 1.1rem; margin-bottom: 12px; }
+    #about .about-card p { color: var(--text-secondary); font-size: .95rem; }
+    #about .stats { display: flex; gap: 24px; margin-top: 24px; }
+    #about .stats .stat { text-align: center; }
+    #about .stats .stat .num { font-size: 1.8rem; font-weight: 800; background: linear-gradient(135deg, var(--green), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    #about .stats .stat .label { font-size: .8rem; color: var(--text-secondary); }
+
+    /* ===== Projects ===== */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 20px;
+    }
+    .project-card {
+      background: var(--bg-card); border-radius: var(--radius); padding: 28px;
+      border: 1px solid var(--border);
+      transition: all .3s; cursor: default;
+      backdrop-filter: blur(4px);
+    }
+    .project-card:hover {
+      background: var(--bg-card-hover); transform: translateY(-4px);
+      border-color: rgba(0,200,83,0.2); box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+    .project-card .top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+    .project-card h3 { font-size: 1.1rem; font-weight: 700; }
+    .project-card .lang {
+      padding: 3px 10px; border-radius: 20px; font-size: .7rem; font-weight: 600;
+      background: rgba(255,255,255,0.08); color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .project-card .lang.java { color: #ED8B00; background: rgba(237,139,0,0.12); }
+    .project-card .lang.python { color: #3776AB; background: rgba(55,118,171,0.12); }
+    .project-card .lang.ts { color: #3178C6; background: rgba(49,120,198,0.12); }
+    .project-card .lang.js { color: #F7DF1E; background: rgba(247,223,30,0.12); }
+    .project-card p { color: var(--text-secondary); font-size: .9rem; line-height: 1.6; margin-bottom: 16px; }
+    .project-card .footer { display: flex; align-items: center; gap: 16px; }
+    .project-card .footer a {
+      font-size: .85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .project-card .stars { font-size: .8rem; color: var(--text-secondary); display: flex; align-items: center; gap: 4px; }
+
+    /* ===== App Section (芙芙考研速刷) ===== */
+    #app .app-showcase {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+    }
+    #app .app-info h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; }
+    #app .app-info .version { color: var(--text-secondary); font-size: .9rem; margin-bottom: 20px; }
+    #app .app-info .desc { color: var(--text-secondary); line-height: 1.7; margin-bottom: 24px; }
+    #app .app-info .download-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 32px; border-radius: 40px;
+      background: linear-gradient(135deg, var(--green), var(--pink));
+      color: #fff !important; font-weight: 700; font-size: 1rem;
+      transition: all .3s; box-shadow: 0 4px 24px rgba(0,200,83,0.25);
+    }
+    #app .app-info .download-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 32px rgba(0,200,83,0.35); }
+    #app .app-info .file-info { font-size: .8rem; color: var(--text-secondary); margin-top: 12px; }
+    #app .app-qr {
+      text-align: center;
+    }
+    #app .app-qr .qr-placeholder {
+      width: 200px; height: 200px; margin: 0 auto;
+      background: var(--bg-card); border-radius: var(--radius);
+      border: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--text-secondary); font-size: .85rem; gap: 8px;
+    }
+    #app .app-qr .qr-placeholder .qr-icon { font-size: 3rem; }
+    #app .app-qr p { margin-top: 12px; font-size: .85rem; color: var(--text-secondary); }
+
+    /* ===== Feature Cards ===== */
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;
+    }
+    .feature-card {
+      background: var(--bg-card); border-radius: var(--radius); padding: 24px;
+      border: 1px solid var(--border); text-align: center;
+      backdrop-filter: blur(4px); transition: all .3s;
+    }
+    .feature-card:hover { background: var(--bg-card-hover); transform: translateY(-2px); }
+    .feature-card .feat-icon { font-size: 2rem; margin-bottom: 12px; }
+    .feature-card h4 { font-size: 1rem; margin-bottom: 8px; }
+    .feature-card p { color: var(--text-secondary); font-size: .85rem; line-height: 1.5; }
+
+    /* ===== Contact ===== */
+    #contact { text-align: center; }
+    #contact .contact-links {
+      display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-top: 24px;
+    }
+    #contact .contact-links a {
+      padding: 12px 24px; border-radius: 40px; background: var(--bg-card);
+      border: 1px solid var(--border); color: var(--text) !important;
+      font-weight: 600; font-size: .9rem;
+      transition: all .3s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    #contact .contact-links a:hover {
+      border-color: var(--green); background: var(--bg-card-hover); transform: translateY(-2px);
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center; padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary); font-size: .8rem;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      #about .about-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      #app .app-showcase { grid-template-columns: 1fr; }
+      #app .app-qr { order: -1; }
+      nav .links { gap: 14px; }
+      nav .links a { font-size: .8rem; }
+    }
+    @media (max-width: 480px) {
+      nav { padding: 0 16px; }
+      .hero .cta-btns a { width: 100%; justify-content: center; }
+    }
+
+    /* ===== Scroll animation ===== */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== Smooth divider ===== */
+    .divider {
+      height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 0 auto; max-width: var(--max-w);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== Nav ===== -->
+<nav>
+  <span class="logo">Monc618</span>
+  <div class="links">
+    <a href="#about">关于</a>
+    <a href="#projects">项目</a>
+    <a href="#app">芙芙考研</a>
+    <a href="#contact">联系</a>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="hero-bg-anim"></div>
+  <div class="avatar">M</div>
+  <h1>Monc618</h1>
+  <p>独立开发者 · 热爱用代码解决实际问题<br>从 Minecraft 模组到 AI 工具，保持折腾</p>
+  <div class="cta-btns">
+    <a class="btn-primary" href="#projects">📂 查看项目</a>
+    <a class="btn-outline" href="https://github.com/Monc618" target="_blank">🐙 GitHub</a>
+  </div>
+  <div class="scroll-hint">向下滚动</div>
+</section>
+
+<!-- ===== About ===== -->
+<section id="about">
+  <div class="section-inner reveal">
+    <div class="section-title"><span class="icon">👋</span> 关于我</div>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>一名热爱折腾的开发者</h3>
+        <p>
+          你好！我是 Monc618，一名独立开发者。从 Android 应用到 Minecraft 模组，
+          从 AI 工具到 MCP 服务器，我喜欢把想法变成可用的产品。
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <div class="num">4+</div>
+            <div class="label">开源项目</div>
+          </div>
+          <div class="stat">
+            <div class="num">∞</div>
+            <div class="label">热爱</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-card">
+        <h3>技术栈</h3>
+        <p style="margin-bottom: 12px;">
+          Java · Python · TypeScript · React Native<br>
+          Minecraft Modding · MCP · AI Tools
+        </p>
+        <p style="color: var(--text-secondary); font-size: .85rem;">
+          从 Forge 模组开发到飞书 MCP 集成，再到考研单词 App，
+          技术只是手段，解决问题才是目的。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== Projects ===== -->
+<section id="projects">
+  <div class="section-inner reveal">
+    <div class="section-title"><span class="icon">📁</span> 项目</div>
+    <p class="section-subtitle">我的开源项目，点击标题查看 GitHub 仓库</p>
+
+    <div class="projects-grid">
+
+      <!-- MoreCrossbow -->
+      <div class="project-card reveal">
+        <div class="top">
+          <h3>🛠️ MoreCrossbow</h3>
+          <span class="lang java">Java</span>
+        </div>
+        <p>我的世界 Minecraft 更多弩箭模组 (Forge 1.20.1)。增加多种强力弩箭和功能，探索战斗的无限可能。</p>
+        <div class="footer">
+          <a href="https://github.com/Monc618/forge-1.20.1-47.4.10-mdk" target="_blank">查看仓库 →</a>
+          <span class="stars">⭐ 1</span>
+        </div>
+      </div>
+
+      <!-- Feishu MCP -->
+      <div class="project-card reveal">
+        <div class="top">
+          <h3>📡 reasonix-feishu-mcp</h3>
+          <span class="lang python">Python</span>
+        </div>
+        <p>飞书 Feishu/Lark MCP Server — 完整的飞书 API MCP 实现。支持文档、电子表格、群聊、消息、文件等操作。</p>
+        <div class="footer">
+          <a href="https://github.com/Monc618/reasonix-feishu-mcp" target="_blank">查看仓库 →</a>
+          <span class="stars">⭐ 0</span>
+        </div>
+      </div>
+
+      <!-- Hot Meme Generator -->
+      <div class="project-card reveal">
+        <div class="top">
+          <h3>🔥 hot-meme-generator</h3>
+          <span class="lang js">Reasonix Skill</span>
+        </div>
+        <p>网络热梗生成器 — 为网文/脱口秀/短视频生成结构化热梗提案，自动更新热梗库。</p>
+        <div class="footer">
+          <a href="https://github.com/Monc618/hot-meme-generator" target="_blank">查看仓库 →</a>
+          <span class="stars">⭐ 0</span>
+        </div>
+      </div>
+
+      <!-- Vocab App -->
+      <div class="project-card reveal">
+        <div class="top">
+          <h3>📱 芙芙考研速刷</h3>
+          <span class="lang ts">TypeScript</span>
+        </div>
+        <p>考研英语背单词 App (React Native / Expo)。快速刷词、分组复习、艾宾浩斯记忆、学习统计，一站式备考工具。</p>
+        <div class="footer">
+          <a href="https://github.com/Monc618/vocab-app" target="_blank">查看仓库 →</a>
+          <span class="stars">⭐ 0</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== 芙芙考研速刷 ===== -->
+<section id="app">
+  <div class="section-inner reveal">
+    <div class="section-title"><span class="icon">📱</span> 芙芙考研速刷</div>
+    <p class="section-subtitle">高效背单词 · 一战成硕</p>
+
+    <div class="app-showcase">
+      <div class="app-info">
+        <h2>芙芙考研速刷 v2.0.1</h2>
+        <div class="version">📦 Android APK · 85 MB · 2026-07-08</div>
+        <p class="desc">
+          专为考研英语打造的单词速刷工具。支持艾宾浩斯记忆曲线、
+          智能复习提醒、真题高频词库，助你轻松攻克考研词汇关！
+        </p>
+        <a class="download-btn" href="https://github.com/Monc618/Monc618.github.io/releases/download/v2.0.1/FuFuExam-v2.0.1.apk" target="_blank">
+          ⬇️ 下载 APK (85 MB)
+        </a>
+        <p class="file-info">点击下载后等待片刻，文件约 85 MB，建议在 Wi-Fi 环境下下载</p>
+      </div>
+      <div class="app-qr">
+        <div class="qr-placeholder" id="qr-container">
+          <span class="qr-icon">📲</span>
+          <span>扫码在手机上下载</span>
+        </div>
+        <p>扫码在手机上直接下载</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Features ===== -->
+<section id="features">
+  <div class="section-inner reveal">
+    <div class="section-title"><span class="icon">✨</span> 核心功能</div>
+    <p class="section-subtitle">为什么选择芙芙考研速刷？</p>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feat-icon">🧠</div>
+        <h4>艾宾浩斯记忆</h4>
+        <p>基于遗忘曲线的智能复习算法，让你记得更牢</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feat-icon">📖</div>
+        <h4>真题高频词库</h4>
+        <p>收录近十年考研英语真题高频词汇，精准高效</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feat-icon">⚡</div>
+        <h4>极速刷词模式</h4>
+        <p>支持快速浏览模式，利用碎片时间高效刷词</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feat-icon">🔔</div>
+        <h4>智能提醒</h4>
+        <p>每天定时提醒复习，养成持续学习的好习惯</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feat-icon">📊</div>
+        <h4>学习统计</h4>
+        <p>清晰的学习进度可视化，成就感满满</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feat-icon">📴</div>
+        <h4>离线使用</h4>
+        <p>无需联网，随时随地想刷就刷</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== Contact ===== -->
+<section id="contact">
+  <div class="section-inner reveal">
+    <div class="section-title" style="justify-content: center;"><span class="icon">💬</span> 联系我</div>
+    <p style="color: var(--text-secondary);">有任何问题或建议，欢迎联系</p>
+    <div class="contact-links">
+      <a href="https://github.com/Monc618" target="_blank">🐙 GitHub</a>
+      <a href="mailto:2055967401@qq.com">✉️ Email</a>
+      <a href="https://github.com/Monc618/vocab-app" target="_blank">📱 芙芙考研速刷</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <p>© 2026 Monc618. Made with 💚</p>
+</footer>
+
+<script>
+  // ===== Scroll reveal =====
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ===== Smooth scroll =====
+  document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
